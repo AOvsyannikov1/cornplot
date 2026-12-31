@@ -67,7 +67,7 @@ def exponential_curve(x, a, b, c, e):
 class CornplotWindow(Ui_CornplotGui, QMainWindow):
     point_selection_signal = Signal(int, int)
 
-    def __init__(self, dashboard):
+    def __init__(self, dashboard, full_version):
         super().__init__()
         self.setupUi(self)
         self.setWindowIcon(QIcon(get_image_path("icon.png")))
@@ -259,6 +259,10 @@ class CornplotWindow(Ui_CornplotGui, QMainWindow):
         self.__operation = MathOperation.ONE_POINT_DIFF
 
         self.pltImage.paintEvent = self.label_paint_event
+
+        for i in range(1, 6):
+            self.tabWidget_2.setTabVisible(i, full_version)
+
 
     @Slot(bool)
     def __change_theme(self, dark: bool):

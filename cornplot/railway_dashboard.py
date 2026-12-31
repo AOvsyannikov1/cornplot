@@ -14,7 +14,7 @@ try:
     class RailwayDashboard(Dashboard):
 
         def __init__(self, widget, x, y, w, h, kilometers=True, draw_track_data=True):
-            super().__init__(widget, x, y, w, h)
+            super().__init__(widget, x, y, w, h, False)
 
             self.set_x_name("x, км" if kilometers else "x, м")
             self.set_y_name("h, м")
@@ -81,6 +81,9 @@ try:
         def update_train(self, number: str, first_car_coord_m: float):
             self.__train_data.update_train(number, first_car_coord_m)
             self._force_redraw()
+
+        def delete_train(self, number: str):
+            self.__train_data.delete_train(number)
 
         def __redraw_trains(self):
             coord_changed = False

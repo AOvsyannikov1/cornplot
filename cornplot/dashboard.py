@@ -31,7 +31,7 @@ class Dashboard(Axles):
     dark_signal = Signal(bool)
     __MAX_POINTS = 5000
 
-    def __init__(self, widget: QWidget, x: int, y: int, w: int, h: int) -> None:
+    def __init__(self, widget: QWidget, x: int, y: int, w: int, h: int, full_version=True) -> None:
         super().__init__(widget, x, y, w, h)
 
         self.__plots: list[Plot] = list()
@@ -48,6 +48,7 @@ class Dashboard(Axles):
         self.__points: dict[str, Point] = dict()
         self.__auxiliary_lines: list[AuxiliaryLine] = list()
         self.__draw_aux_lines = True
+        self.__full_version = full_version
 
     def hideEvent(self, a0):
         if self.__window and self.__window.isVisible():
@@ -1054,7 +1055,7 @@ class Dashboard(Axles):
 
     def _show_extended_window(self):
         if self.__window is None:
-            self.__window = CornplotWindow(self)
+            self.__window = CornplotWindow(self, self.__full_version)
             self.__window.point_selection_signal.connect(self.__begin_point_selection)
         self.__window.update_plot_info(self.__plots)
         self.__window.display_plot_info()

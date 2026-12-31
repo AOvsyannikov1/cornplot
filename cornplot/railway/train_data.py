@@ -17,6 +17,10 @@ class TrainData:
             raise ValueError("Поезда с таким номером не существует")
         self.trains[number].update(first_car_coord_meters)
 
+    def delete_train(self, number: str):
+        if number in self.trains:
+            del self.trains[number]
+
     def draw(self, qp: QPainter, rects):
         for i, train in enumerate(self.trains.values()):
             train.draw(qp, rects[i])
